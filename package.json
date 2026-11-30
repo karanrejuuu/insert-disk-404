@@ -1,0 +1,14 @@
+{
+  "name": "insert-disk-404",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FILE 04-C (Insert Disk 404) — An interactive 1988 amber-CRT disk recovery error page for the haX.baby 404 Hackathon.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "verify": "node scripts/verify-404.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

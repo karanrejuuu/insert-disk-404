@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DISK A: SYS_BOOT // Insert Disk 404 Workstation</title>
+  <meta name="description" content="Volume A Root Directory for the Insert Disk 404 archival workstation.">
+  <meta name="theme-color" content="#1a1a16">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="crt-on">
+  <a href="#main-console" class="skip-link">Skip to workstation root</a>
+
+  <div class="desk-stage">
+    <main class="monitor" id="main-console" aria-label="Volume A System Root">
+      <div class="monitor-bezel">
+        <div class="crt-screen">
+          <div class="screen-inner">
+
+            <header class="sys-bar">
+              <div class="sys-id">
+                <span class="sys-tag glow">VOLUME A // SYS_BOOT</span>
+                <span class="status-pill is-200">HTTP 200 OK</span>
+              </div>
+              <div class="hw-switches" role="group" aria-label="Display controls">
+                <button type="button" class="hw-btn" id="crtToggle" aria-pressed="true">CRT: ON</button>
+              </div>
+            </header>
+
+            <section class="hero-block" aria-labelledby="homeHeading">
+              <div class="hero-main">
+                <div class="pixel-badge" aria-hidden="true">
+                  <svg viewBox="0 0 64 28" width="70" height="32" fill="none">
+                    <path d="M8 6h14v16H8V6zm4 4v8h6v-8h-6z" fill="#9dff7a" />
+                    <path d="M28 6h14v16H28V6zm4 4v8h6v-8h-6z" fill="#9dff7a" />
+                    <path d="M48 6h4v4h-4V6zm0 12h4v4h-4v-4z" fill="#ffcf7b" />
+                  </svg>
+                </div>
+                <div class="hero-copy">
+                  <h1 id="homeHeading" class="glow">Archive Workstation Online</h1>
+                  <p class="hero-desc">
+                    Volume A mounted cleanly (<code>640K RAM OK</code>). Browse surviving disk directories below, or deliberately test an unreadable path to enter the <strong>Insert Disk 404</strong> recovery monitor.
+                  </p>
+                </div>
+              </div>
+
+              <nav class="escape-row" aria-label="Primary directories">
+                <a href="/archive" class="btn btn-primary">Open Archive (/archive)</a>
+                <a href="/manual" class="btn">Read Manual (/manual)</a>
+                <a href="/this-does-not-exist" class="btn">Trigger 404 (/this-does-not-exist)</a>
+              </nav>
+            </section>
+
+            <section class="page-cards two-col" aria-label="Mounted drives and 404 probe">
+              <article class="info-panel">
+                <h2>Mounted Directories (HTTP 200)</h2>
+                <ul>
+                  <li><a href="/"><code>/</code></a> — System boot root &amp; drive status</li>
+                  <li><a href="/archive"><code>/archive</code></a> — Recovered 1988 workstation memos &amp; sector logs</li>
+                  <li><a href="/manual"><code>/manual</code></a> — Keyboard guide, routing spec, story &amp; AI disclosure</li>
+                </ul>
+              </article>
+
+              <article class="info-panel">
+                <h2>Test True HTTP 404 Routes</h2>
+                <p>Any unmapped shallow or nested path returns real document status <code>404</code> with the recovery console:</p>
+                <div class="test-404-links">
+                  <a href="/lost-sector" class="btn-mini" style="text-decoration:none;">/lost-sector</a>
+                  <a href="/deep/nested/route" class="btn-mini" style="text-decoration:none;">/deep/nested/route</a>
+                  <a href="/archve" class="btn-mini" style="text-decoration:none;">/archve (smart guess)</a>
+                </div>
+                <form class="gb-form" id="probeForm">
+                  <label for="probeInput" class="sr-only">Type any custom missing route to test 404</label>
+                  <input type="text" id="probeInput" class="gb-input" placeholder="/try/any/missing-path">
+                  <button type="submit" class="btn-mini">OPEN PATH</button>
+                </form>
+              </article>
+            </section>
+
+            <footer class="crt-footer">
+              <span>HAX.BABY 404 HACKATHON · FILE 04-C</span>
+              <nav aria-label="Footer navigation">
+                <a href="/archive">Archive</a>
+                <a href="/manual">Manual</a>
+              </nav>
+            </footer>
+
+          </div>
+        </div>
+        <div class="monitor-foot" aria-hidden="true">
+          <span>MODEL 404-X · AMBER PHOSPHOR</span>
+          <span class="monitor-led-wrap">
+            <span>ONLINE</span>
+            <span class="monitor-led is-healthy"></span>
+          </span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var crtBtn = document.getElementById('crtToggle');
+      if (crtBtn) {
+        crtBtn.addEventListener('click', function () {
+          var isOn = document.body.classList.toggle('crt-on');
+          document.body.classList.toggle('crt-flat', !isOn);
+          crtBtn.setAttribute('aria-pressed', String(isOn));
+          crtBtn.textContent = isOn ? 'CRT: ON' : 'CRT: FLAT';
+        });
+      }
+      var form = document.getElementById('probeForm');
+      var input = document.getElementById('probeInput');
+      if (form && input) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var val = (input.value || '/unknown-sector').trim();
+          if (!val.startsWith('/')) val = '/' + val;
+          window.location.href = val;
+        });
+      }
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js').catch(function () {});
+      }
+    })();
+  </script>
+</body>
+</html>

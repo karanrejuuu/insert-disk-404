@@ -1,0 +1,1073 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   INSERT DISK 404 — FILE 04-C (Amber CRT Field Recovery Workstation)
+   Official Palette:
+     #1a1a16  CRT charcoal     |  #ffcf7b  Amber phosphor
+     #666258  Bezel ridge      |  #9dff7a  Readable inode
+   WCAG-verified secondary tones:
+     #d1ae72  Muted amber (8.32:1 on #1a1a16)
+     #ff7b72  Bad sector  (6.92:1 on #1a1a16)
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --charcoal: #1a1a16;
+  --charcoal-deep: #12120e;
+  --screen-panel: #21211b;
+  --amber: #ffcf7b;
+  --amber-bright: #ffe4b0;
+  --amber-muted: #d1ae72;
+  --amber-dim: #a88a59;
+  --bezel: #666258;
+  --bezel-light: #7c776b;
+  --bezel-dark: #3f3c35;
+  --inode: #9dff7a;
+  --err: #ff7b72;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'Liberation Mono', Menlo, Monaco, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  background-color: #100f0c;
+  color: var(--amber);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--amber);
+  color: var(--charcoal);
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--amber);
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--amber);
+  color: var(--charcoal);
+  padding: 0.55rem 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+  top: 0.75rem;
+}
+
+/* ── Ambient Viewport & Minimalist Desk Framing ── */
+.desk-stage {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.6rem, 2.2vw, 1.75rem);
+}
+
+.monitor {
+  width: 100%;
+  max-width: 920px;
+}
+
+.monitor-bezel {
+  position: relative;
+  background: linear-gradient(180deg, var(--bezel-light) 0%, var(--bezel) 14%, var(--bezel-dark) 100%);
+  border: 1px solid #2b2924;
+  border-radius: 14px;
+  padding: clamp(0.65rem, 1.8vw, 1.25rem);
+  padding-bottom: 2.25rem;
+  box-shadow:
+    0 20px 54px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.35);
+}
+
+.monitor-foot {
+  position: absolute;
+  left: 1.25rem;
+  right: 1.25rem;
+  bottom: 0.48rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  color: #e4decb;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.55);
+  user-select: none;
+}
+
+.monitor-led-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  letter-spacing: 0.12em;
+}
+
+.monitor-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 8px var(--amber);
+}
+
+.monitor-led.is-healthy {
+  background: var(--inode);
+  box-shadow: 0 0 8px var(--inode);
+}
+
+.monitor-led.is-seeking {
+  animation: led-pulse 0.22s steps(2, end) infinite;
+}
+
+@keyframes led-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+/* ── CRT Screen Surface ── */
+.crt-screen {
+  position: relative;
+  background: var(--charcoal);
+  border: 2px solid #26241d;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 42px rgba(255, 207, 123, 0.03),
+    inset 0 0 90px rgba(0, 0, 0, 0.55);
+}
+
+/* Scanline + Vignette Layer (toggled via body.crt-on / body.crt-flat) */
+body.crt-on .crt-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.14) 2px,
+    rgba(0, 0, 0, 0.14) 4px
+  );
+}
+
+body.crt-on .crt-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 21;
+  background: radial-gradient(ellipse at center, transparent 64%, rgba(0, 0, 0, 0.36) 100%);
+}
+
+body.crt-on .glow {
+  text-shadow: 0 0 7px rgba(255, 207, 123, 0.28);
+}
+
+body.crt-on .glow-green {
+  text-shadow: 0 0 7px rgba(157, 255, 122, 0.28);
+}
+
+/* Brief CRT reboot power flash */
+.crt-screen.is-rebooting .screen-inner {
+  opacity: 0.18;
+  transform: scaleY(0.94);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.screen-inner {
+  position: relative;
+  z-index: 5;
+  padding: clamp(0.85rem, 2.2vw, 1.35rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+/* ── Top Hardware Control Strip ── */
+.sys-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--bezel-dark);
+}
+
+.sys-id {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  min-width: 0;
+}
+
+.sys-tag {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--amber);
+}
+
+.status-pill {
+  font-size: 0.75rem;
+  padding: 0.12rem 0.45rem;
+  border: 1px solid var(--bezel);
+  background: var(--charcoal-deep);
+  color: var(--amber-muted);
+  white-space: nowrap;
+}
+
+.status-pill.is-404 {
+  border-color: var(--err);
+  color: var(--err);
+}
+
+.status-pill.is-200 {
+  border-color: var(--inode);
+  color: var(--inode);
+}
+
+.hw-switches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.hw-btn,
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--bezel);
+  background: var(--charcoal-deep);
+  color: var(--amber-muted);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+}
+
+.hw-btn:hover,
+.lang-btn:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.hw-btn[aria-pressed='true'] {
+  border-color: var(--inode);
+  color: var(--inode);
+  background: rgba(157, 255, 122, 0.08);
+}
+
+.lang-switch {
+  display: inline-flex;
+  border: 1px solid var(--bezel);
+  background: var(--charcoal-deep);
+}
+
+.lang-btn {
+  border: 0;
+  border-right: 1px solid var(--bezel);
+  min-width: 34px;
+  padding: 0.25rem 0.42rem;
+}
+
+.lang-btn:last-child {
+  border-right: 0;
+}
+
+.lang-btn[aria-pressed='true'] {
+  background: var(--amber);
+  color: var(--charcoal);
+  font-weight: 700;
+}
+
+/* ── Error / Page Header & Clear Escape Route ── */
+.hero-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--bezel-dark);
+}
+
+.hero-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.pixel-badge {
+  flex-shrink: 0;
+  width: 82px;
+  height: 44px;
+  border: 1px solid var(--bezel);
+  background: var(--charcoal-deep);
+  display: grid;
+  place-items: center;
+  padding: 4px;
+}
+
+.hero-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.18rem, 2.5vw, 1.5rem);
+  line-height: 1.25;
+  color: var(--amber);
+  overflow-wrap: break-word;
+}
+
+.hero-desc {
+  margin: 0.3rem 0 0;
+  font-size: 0.9rem;
+  color: var(--amber-muted);
+  max-width: 60ch;
+}
+
+.path-line {
+  margin-top: 0.45rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.65rem;
+  font-size: 0.8125rem;
+  color: var(--amber-muted);
+}
+
+.path-code {
+  display: inline-block;
+  padding: 0.08rem 0.45rem;
+  background: var(--charcoal-deep);
+  border: 1px solid var(--bezel);
+  color: var(--err);
+  word-break: break-all;
+}
+
+.smart-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--inode);
+  background: rgba(157, 255, 122, 0.07);
+  color: var(--inode);
+  font-size: 0.85rem;
+}
+
+.smart-banner[hidden] {
+  display: none;
+}
+
+.escape-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 42px;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--bezel);
+  background: var(--screen-panel);
+  color: var(--amber);
+  text-decoration: none;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.btn:hover {
+  border-color: var(--amber);
+  background: #2b2a22;
+}
+
+.btn-primary {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--charcoal);
+  font-weight: 700;
+}
+
+.btn-primary:hover {
+  background: var(--amber-bright);
+  border-color: var(--amber-bright);
+}
+
+.btn-inode {
+  background: var(--inode);
+  border-color: var(--inode);
+  color: var(--charcoal);
+  font-weight: 700;
+}
+
+.btn-inode:hover {
+  background: #beffaa;
+}
+
+.btn[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ── Main Two-Pane Recovery Console ── */
+.console-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+@media (min-width: 760px) {
+  .console-columns {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: 1.15rem;
+  }
+}
+
+.col-panel {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.section-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--amber-muted);
+  border-bottom: 1px solid var(--bezel-dark);
+  padding-bottom: 0.35rem;
+}
+
+.section-bar strong {
+  color: var(--amber);
+}
+
+/* ── Floppy Bay + 8x8 FAT Sector Map ── */
+.drive-unit {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: center;
+  padding: 0.75rem;
+  background: var(--screen-panel);
+  border: 1px solid var(--bezel);
+}
+
+@media (max-width: 460px) {
+  .drive-unit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.floppy-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.floppy-trigger {
+  background: var(--charcoal-deep);
+  border: 1px solid var(--bezel);
+  padding: 0.35rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 180ms ease, border-color 120ms ease;
+}
+
+.floppy-trigger:hover {
+  border-color: var(--amber);
+  transform: translateY(-2px);
+}
+
+.floppy-trigger.is-ejecting {
+  transform: translateY(-8px);
+}
+
+.floppy-svg {
+  width: 82px;
+  height: 82px;
+  display: block;
+}
+
+.floppy-shutter {
+  transition: transform 200ms ease;
+}
+
+.floppy-trigger.is-ejecting .floppy-shutter,
+.drive-unit.is-scanning .floppy-shutter {
+  transform: translateX(7px);
+}
+
+.disk-label {
+  font-size: 0.72rem;
+  color: var(--amber-muted);
+  text-align: center;
+}
+
+.fat-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.fat-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.fat-cell {
+  aspect-ratio: 1;
+  min-height: 22px;
+  padding: 0;
+  border: 1px solid var(--bezel-dark);
+  background: var(--charcoal-deep);
+  color: var(--amber-muted);
+  font-size: 0.625rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.fat-cell:hover {
+  border-color: var(--amber);
+}
+
+.fat-cell.ok {
+  background: rgba(157, 255, 122, 0.14);
+  border-color: rgba(157, 255, 122, 0.5);
+  color: var(--inode);
+}
+
+.fat-cell.bad {
+  background: rgba(255, 123, 114, 0.2);
+  border-color: var(--err);
+  color: var(--err);
+}
+
+.fat-cell.bad.patched {
+  background: rgba(157, 255, 122, 0.25);
+  border-color: var(--inode);
+  color: var(--inode);
+}
+
+.fat-cell.is-head {
+  outline: 2px solid var(--amber);
+  outline-offset: -1px;
+  background: rgba(255, 207, 123, 0.24);
+}
+
+.fat-readout {
+  font-size: 0.78rem;
+  color: var(--amber-muted);
+  min-height: 2.3em;
+  padding: 0.3rem 0.45rem;
+  background: var(--charcoal-deep);
+  border: 1px solid var(--bezel-dark);
+}
+
+.drive-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.btn-mini {
+  min-height: 36px;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--bezel);
+  background: var(--charcoal-deep);
+  color: var(--amber);
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.btn-mini:hover {
+  border-color: var(--amber);
+  background: #282720;
+}
+
+/* ── Directory Tree (Keyboard ↑/↓ + Enter + Clicks) ── */
+.dir-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.dir-btn {
+  width: 100%;
+  min-height: 42px;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--bezel-dark);
+  background: var(--charcoal-deep);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.55rem;
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.84rem;
+}
+
+.dir-btn:hover {
+  border-color: var(--amber);
+  background: var(--screen-panel);
+}
+
+.dir-btn[aria-selected='true'] {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--charcoal);
+  font-weight: 700;
+}
+
+.dir-cursor {
+  width: 0.75rem;
+  display: inline-block;
+  font-weight: 700;
+}
+
+.dir-btn[aria-selected='true'] .dir-cursor {
+  animation: blink 1s steps(2, end) infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.15; }
+}
+
+.dir-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dir-badge {
+  font-size: 0.72rem;
+  padding: 0.06rem 0.35rem;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+
+.dir-btn:not([aria-selected='true']) .dir-badge.ok {
+  color: var(--inode);
+}
+
+.dir-btn:not([aria-selected='true']) .dir-badge.err {
+  color: var(--err);
+}
+
+.dir-btn:not([aria-selected='true']) .dir-badge.sys {
+  color: var(--amber-muted);
+}
+
+/* ── Right Pane: Terminal + Interactive Drawer Tabs ── */
+.term-box {
+  border: 1px solid var(--bezel);
+  background: var(--charcoal-deep);
+  padding: 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.term-log {
+  height: 158px;
+  overflow-y: auto;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bezel) transparent;
+}
+
+.term-line {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.term-line.is-echo {
+  color: var(--amber-muted);
+}
+
+.term-line.is-ok {
+  color: var(--inode);
+}
+
+.term-line.is-err {
+  color: var(--err);
+}
+
+.term-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.chip-btn {
+  min-height: 30px;
+  padding: 0.12rem 0.5rem;
+  border: 1px solid var(--bezel-dark);
+  background: var(--screen-panel);
+  color: var(--amber-muted);
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.chip-btn:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.term-form {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-top: 1px solid var(--bezel-dark);
+  padding-top: 0.45rem;
+}
+
+.term-prompt {
+  color: var(--inode);
+  font-weight: 700;
+  font-size: 0.84rem;
+  flex-shrink: 0;
+}
+
+.term-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 36px;
+  background: transparent;
+  border: 0;
+  color: var(--amber);
+  font-size: 0.875rem;
+}
+
+.term-input:focus-visible {
+  outline: none;
+}
+
+.term-form:focus-within {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+/* ── Context Drawer Tabs (Salvage / Guestbook / Sector Patch Game) ── */
+.drawer-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.drawer-tab {
+  min-height: 36px;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--bezel);
+  background: var(--charcoal-deep);
+  color: var(--amber-muted);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.drawer-tab[aria-selected='true'] {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--charcoal);
+  font-weight: 700;
+}
+
+.drawer-body {
+  border: 1px solid var(--bezel);
+  background: var(--screen-panel);
+  padding: 0.8rem;
+  min-height: 196px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.salvage-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.76rem;
+  color: var(--amber-muted);
+}
+
+.salvage-quote {
+  margin: 0;
+  padding: 0.6rem 0.7rem;
+  background: var(--charcoal-deep);
+  border-left: 2px solid var(--inode);
+  color: var(--inode);
+  font-size: 0.83rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Guestbook */
+.gb-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.gb-item {
+  font-size: 0.8125rem;
+  padding: 0.35rem 0.55rem;
+  background: var(--charcoal-deep);
+  border-left: 2px solid var(--inode);
+  color: var(--amber-muted);
+}
+
+.gb-item strong {
+  color: var(--inode);
+}
+
+.gb-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.45rem;
+}
+
+@media (max-width: 440px) {
+  .gb-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.gb-input {
+  min-height: 40px;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--bezel);
+  background: var(--charcoal-deep);
+  color: var(--amber);
+  font-size: 0.84rem;
+}
+
+/* Playable 1-Bit Sector Patch Utility */
+.game-canvas {
+  width: 100%;
+  height: 132px;
+  display: block;
+  border: 1px solid var(--bezel);
+  background: var(--charcoal-deep);
+}
+
+.game-hud {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  color: var(--amber-muted);
+}
+
+.game-pad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.cert-box {
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--inode);
+  background: rgba(157, 255, 122, 0.08);
+  color: var(--inode);
+  font-size: 0.82rem;
+}
+
+/* ── Footer inside CRT ── */
+.crt-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--bezel-dark);
+  font-size: 0.78rem;
+  color: var(--amber-muted);
+}
+
+.crt-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.crt-footer a {
+  text-decoration: none;
+  border-bottom: 1px solid var(--bezel);
+}
+
+.crt-footer a:hover {
+  border-bottom-color: var(--amber);
+}
+
+/* ── Real Working Pages (/, /archive, /manual) ── */
+.page-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+}
+
+@media (min-width: 700px) {
+  .page-cards.two-col {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.info-panel {
+  border: 1px solid var(--bezel);
+  background: var(--screen-panel);
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.info-panel h2 {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--amber);
+}
+
+.info-panel p,
+.info-panel li {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--amber-muted);
+}
+
+.info-panel ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+/* ── Mobile 360px Ergonomics ── */
+@media (max-width: 480px) {
+  .monitor-bezel {
+    padding: 0.55rem;
+    padding-bottom: 2rem;
+    border-radius: 10px;
+  }
+
+  .pixel-badge {
+    width: 68px;
+    height: 38px;
+  }
+
+  .escape-row .btn {
+    flex: 1 1 140px;
+  }
+
+  .fat-cell {
+    min-height: 24px;
+    font-size: 0.6rem;
+  }
+}
+
+/* ── Reduced Motion Support ── */
+@media (prefers-reduced-motion: reduce) {
+  .monitor-led.is-seeking,
+  .dir-btn[aria-selected='true'] .dir-cursor {
+    animation: none;
+  }
+
+  .floppy-trigger,
+  .floppy-shutter,
+  .screen-inner,
+  .hw-btn,
+  .btn {
+    transition: none;
+  }
+
+  body.crt-on .crt-screen::before {
+    display: none;
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Insert Disk 404",
+  "short_name": "DISK 404",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a1a16",
+  "theme_color": "#1a1a16",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

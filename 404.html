@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Insert Disk 404 | Recovery Console</title>
+  <meta name="description" content="404 Not Found: The requested path could not be read from disk. Inspect surviving directories and return home.">
+  <meta name="theme-color" content="#1a1a16">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="crt-on">
+  <a href="#main-console" class="skip-link">Skip to recovery console</a>
+
+  <div class="desk-stage">
+    <main class="monitor" id="main-console" aria-label="Insert Disk 404 Recovery Monitor">
+      <div class="monitor-bezel">
+        <div class="crt-screen" id="crtScreen">
+          <div class="screen-inner">
+
+            <!-- Top Hardware Control Bar -->
+            <header class="sys-bar">
+              <div class="sys-id">
+                <span class="sys-tag glow" id="sysTag">DISK 404 // REV 88.4</span>
+                <span class="status-pill is-404" id="httpBadge">HTTP 404</span>
+              </div>
+              <div class="hw-switches" role="group" aria-label="Hardware monitor controls">
+                <div class="lang-switch" role="group" aria-label="Language selector">
+                  <button type="button" class="lang-btn" data-lang="en" aria-pressed="true" title="English">EN</button>
+                  <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false" title="Hindi">HI</button>
+                  <button type="button" class="lang-btn" data-lang="es" aria-pressed="false" title="Spanish">ES</button>
+                </div>
+                <button type="button" class="hw-btn" id="crtToggle" aria-pressed="true">CRT: ON</button>
+                <button type="button" class="hw-btn" id="soundToggle" aria-pressed="false">SND: OFF</button>
+              </div>
+            </header>
+
+            <!-- Hero Status + Immediate Escape Route (works with 0 clicks & 0 JS) -->
+            <section class="hero-block" aria-labelledby="errorHeading">
+              <div class="hero-main">
+                <div class="pixel-badge" aria-hidden="true">
+                  <svg viewBox="0 0 64 28" width="70" height="32" fill="none">
+                    <!-- Pixel 4 -->
+                    <path d="M4 4h4v10h6V4h4v20h-4v-6H4V4z" fill="#ffcf7b" />
+                    <!-- Pixel 0 -->
+                    <path d="M24 4h14v20H24V4zm4 4v12h6V8h-6z" fill="#ff7b72" />
+                    <!-- Pixel 4 -->
+                    <path d="M44 4h4v10h6V4h4v20h-4v-6H44V4z" fill="#ffcf7b" />
+                  </svg>
+                </div>
+                <div class="hero-copy">
+                  <h1 id="errorHeading" class="glow" data-i18n="title">404 · File missing on inserted disk</h1>
+                  <p class="hero-desc" data-i18n="desc">
+                    The requested address did not resolve on Volume A. Surviving system directories remain intact and ready below.
+                  </p>
+                  <div class="path-line">
+                    <span data-i18n="pathLabel">REQUESTED PATH:</span>
+                    <code class="path-code" id="errorPath">/missing</code>
+                    <span id="sectorTag">SECTOR 0x194 · CRC ERR</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Smart Route Suggestion ("It knows the way back") -->
+              <div class="smart-banner" id="smartBanner" hidden aria-live="polite">
+                <span>
+                  <strong data-i18n="didYouMean">Closest surviving route:</strong>
+                  <code id="smartPathLabel">/archive</code>
+                </span>
+                <a href="/archive" class="btn btn-inode" id="smartJumpLink" data-i18n="jumpSuggested">Jump to route</a>
+              </div>
+
+              <!-- Unmistakable Primary Escape Links -->
+              <nav class="escape-row" aria-label="Recovery navigation">
+                <a href="/" class="btn btn-primary" id="homeLink" data-i18n="returnHome">Return Home (/)</a>
+                <a href="/archive" class="btn" data-i18n="openArchive">Archive (/archive)</a>
+                <a href="/manual" class="btn" data-i18n="openManual">Manual (/manual)</a>
+                <button type="button" class="btn" id="backBtn" data-i18n="goBack">Back</button>
+              </nav>
+            </section>
+
+            <!-- Interactive Two-Pane Workstation Console -->
+            <div class="console-columns">
+
+              <!-- Left Pane: 3.5" Floppy Drive + 8x8 Sector Map + Directory List -->
+              <section class="col-panel" aria-label="Disk hardware and surviving directories">
+                <div class="section-bar">
+                  <strong id="driveHeader">DRIVE A: SYS_BOOT</strong>
+                  <span id="diskSpace">1.44 MB · 3.5"</span>
+                </div>
+
+                <div class="drive-unit" id="driveUnit">
+                  <div class="floppy-slot">
+                    <button type="button" class="floppy-trigger" id="floppyBtn" aria-label="3.5 inch floppy diskette — click to swap between Disk A and Disk B">
+                      <svg class="floppy-svg" viewBox="0 0 80 80" aria-hidden="true">
+                        <path d="M8 6h54l10 10v56H8V6z" fill="#2c2b24" stroke="#ffcf7b" stroke-width="2" />
+                        <rect x="22" y="6" width="32" height="22" fill="#3f3c35" stroke="#ffcf7b" stroke-width="1.5" />
+                        <rect class="floppy-shutter" x="28" y="9" width="16" height="16" fill="#1a1a16" stroke="#d1ae72" stroke-width="1.2" />
+                        <rect x="16" y="38" width="48" height="28" fill="#1a1a16" stroke="#666258" stroke-width="1.5" />
+                        <rect x="21" y="43" width="26" height="3" fill="#ffcf7b" />
+                        <rect x="21" y="49" width="36" height="2" fill="#d1ae72" />
+                        <rect x="21" y="56" width="18" height="3" fill="#9dff7a" id="floppyLedSvg" />
+                        <rect x="61" y="60" width="5" height="5" fill="#1a1a16" stroke="#666258" stroke-width="1" />
+                      </svg>
+                    </button>
+                    <span class="disk-label" id="diskLabel">DISK A: SYS_BOOT</span>
+                  </div>
+
+                  <div class="fat-wrap">
+                    <div class="fat-grid" id="fatGrid" role="group" aria-label="64-sector file allocation table"></div>
+                    <div class="fat-readout" id="fatReadout" aria-live="polite">
+                      Select any sector block (00–3F) or run Scan to salvage fragments.
+                    </div>
+                    <div class="drive-controls">
+                      <button type="button" class="btn-mini" id="scanBtn" data-i18n="scanBtn">[S] Scan Sectors</button>
+                      <button type="button" class="btn-mini" id="swapBtn" data-i18n="swapBtn">[D] Swap Disk A/B</button>
+                      <button type="button" class="btn-mini" id="rebootBtn">[R] Reboot</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="section-bar">
+                  <strong data-i18n="dirTitle">SURVIVING DIRECTORY</strong>
+                  <span data-i18n="dirHint">Arrows + Enter</span>
+                </div>
+
+                <ul class="dir-list" id="dirList" role="listbox" aria-label="Recovered disk directory">
+                  <li role="none">
+                    <button type="button" class="dir-btn" role="option" data-index="0" data-action="nav" data-href="/" aria-selected="false">
+                      <span class="dir-cursor" aria-hidden="true">&nbsp;</span>
+                      <span class="dir-name">01  HOME.DIR        /</span>
+                      <span class="dir-badge ok">OK</span>
+                    </button>
+                  </li>
+                  <li role="none">
+                    <button type="button" class="dir-btn" role="option" data-index="1" data-action="nav" data-href="/archive" aria-selected="false">
+                      <span class="dir-cursor" aria-hidden="true">&nbsp;</span>
+                      <span class="dir-name">02  ARCHIVE.DIR     /archive</span>
+                      <span class="dir-badge ok">OK</span>
+                    </button>
+                  </li>
+                  <li role="none">
+                    <button type="button" class="dir-btn" role="option" data-index="2" data-action="nav" data-href="/manual" aria-selected="false">
+                      <span class="dir-cursor" aria-hidden="true">&nbsp;</span>
+                      <span class="dir-name">03  MANUAL.TXT      /manual</span>
+                      <span class="dir-badge ok">OK</span>
+                    </button>
+                  </li>
+                  <li role="none">
+                    <button type="button" class="dir-btn" role="option" data-index="3" data-action="salvage" aria-selected="true">
+                      <span class="dir-cursor" aria-hidden="true">&#9608;</span>
+                      <span class="dir-name" id="lostDirName">04  LOST_SECTOR     /missing</span>
+                      <span class="dir-badge err">ERR</span>
+                    </button>
+                  </li>
+                  <li role="none">
+                    <button type="button" class="dir-btn" role="option" data-index="4" data-action="guestbook" aria-selected="false">
+                      <span class="dir-cursor" aria-hidden="true">&nbsp;</span>
+                      <span class="dir-name">05  RECOVERY.LOG    Guestbook</span>
+                      <span class="dir-badge sys">LOG</span>
+                    </button>
+                  </li>
+                  <li role="none">
+                    <button type="button" class="dir-btn" role="option" data-index="5" data-action="repair" aria-selected="false">
+                      <span class="dir-cursor" aria-hidden="true">&nbsp;</span>
+                      <span class="dir-name">06  TRACK_88.BIN    Patch Utility</span>
+                      <span class="dir-badge sys">SYS</span>
+                    </button>
+                  </li>
+                </ul>
+              </section>
+
+              <!-- Right Pane: Interactive Terminal + Drawer (Salvage / Guestbook / Patch Game) -->
+              <section class="col-panel" aria-label="Interactive command console and inspector">
+                <div class="section-bar">
+                  <strong>CONSOLE A:\&gt;</strong>
+                  <span id="offlineBadge">NET: ONLINE</span>
+                </div>
+
+                <div class="term-box">
+                  <div class="term-log" id="termLog" role="log" aria-live="polite" aria-label="Console output log">
+                    <div class="term-line is-echo">BIOS v4.04 — POST 640K OK</div>
+                    <div class="term-line is-err">Sector read mismatch: requested file absent.</div>
+                    <div class="term-line">Type a command or tap a chip below (help, scan, repair, home).</div>
+                  </div>
+
+                  <div class="term-chips" aria-label="Quick command shortcuts">
+                    <button type="button" class="chip-btn" data-cmd="help">help</button>
+                    <button type="button" class="chip-btn" data-cmd="scan">scan</button>
+                    <button type="button" class="chip-btn" data-cmd="dir">dir</button>
+                    <button type="button" class="chip-btn" data-cmd="chkdsk">chkdsk</button>
+                    <button type="button" class="chip-btn" data-cmd="repair">repair</button>
+                    <button type="button" class="chip-btn" data-cmd="guest">guest</button>
+                    <button type="button" class="chip-btn" data-cmd="home">home</button>
+                  </div>
+
+                  <form class="term-form" id="termForm" autocomplete="off">
+                    <label for="termInput" class="sr-only">Enter console command</label>
+                    <span class="term-prompt" aria-hidden="true">A:\&gt;</span>
+                    <input
+                      type="text"
+                      id="termInput"
+                      class="term-input"
+                      placeholder="help, scan, dir, repair, home..."
+                      spellcheck="false"
+                      autocapitalize="off"
+                    >
+                    <button type="submit" class="btn-mini">RUN</button>
+                  </form>
+                </div>
+
+                <!-- Drawer Switcher -->
+                <div class="drawer-tabs" role="tablist" aria-label="Inspector views">
+                  <button type="button" class="drawer-tab" role="tab" id="tabSalvage" aria-selected="true" aria-controls="panelSalvage" data-i18n="tabSalvage">Salvaged Fragment</button>
+                  <button type="button" class="drawer-tab" role="tab" id="tabGuest" aria-selected="false" aria-controls="panelGuest" data-i18n="tabGuest">Guestbook</button>
+                  <button type="button" class="drawer-tab" role="tab" id="tabRepair" aria-selected="false" aria-controls="panelRepair" data-i18n="tabRepair">Patch Utility</button>
+                </div>
+
+                <!-- Panel 1: Salvaged Fragment -->
+                <div class="drawer-body" id="panelSalvage" role="tabpanel" aria-labelledby="tabSalvage">
+                  <div class="salvage-meta">
+                    <strong id="salvageId">ARTIFACT #194 · SECTOR 0x1A</strong>
+                    <span id="salvageChecksum">CRC-16: 4F04</span>
+                  </div>
+                  <p class="hero-desc" id="salvageSummary" style="margin:0;font-size:0.84rem;">
+                    Each broken URL hashes to its own damaged sector and salvaged 1988 disk fragment.
+                  </p>
+                  <pre class="salvage-quote" id="salvageQuote"></pre>
+                  <div class="drive-controls">
+                    <button type="button" class="btn-mini" id="nextArtifactBtn">Inspect Next Sector</button>
+                    <button type="button" class="btn-mini" id="copyCardBtn">Copy Recovery Card</button>
+                  </div>
+                </div>
+
+                <!-- Panel 2: Guestbook of the Lost -->
+                <div class="drawer-body" id="panelGuest" role="tabpanel" aria-labelledby="tabGuest" hidden>
+                  <div class="salvage-meta">
+                    <strong>RECOVERY.LOG // GUESTBOOK OF THE LOST</strong>
+                    <span>Saved in local NVRAM</span>
+                  </div>
+                  <ul class="gb-list" id="gbList" aria-live="polite"></ul>
+                  <form class="gb-form" id="gbForm">
+                    <label for="gbInput" class="sr-only">Leave a note for the next lost visitor</label>
+                    <input
+                      type="text"
+                      id="gbInput"
+                      class="gb-input"
+                      maxlength="120"
+                      placeholder="Add note to RECOVERY.LOG"
+                    >
+                    <button type="submit" class="btn-mini">WRITE LOG</button>
+                  </form>
+                </div>
+
+                <!-- Panel 3: Secret 1-Bit Sector Patch Mini-Game -->
+                <div class="drawer-body" id="panelRepair" role="tabpanel" aria-labelledby="tabRepair" hidden>
+                  <div class="game-hud">
+                    <strong>TRACK_88 // SECTOR PATCH</strong>
+                    <span id="gameScore">BITS PATCHED: 0 / 5</span>
+                  </div>
+                  <canvas class="game-canvas" id="gameCanvas" width="380" height="132" aria-label="1-bit sector repair game canvas"></canvas>
+                  <div class="cert-box" id="certBox" hidden>
+                    <strong>SECTOR PATCHED · RECOVERY #404</strong> — Bad sector sealed! Click Copy Recovery Card or return home safely.
+                  </div>
+                  <div class="game-pad">
+                    <button type="button" class="btn-mini" id="gameStartBtn">Start / Reset</button>
+                    <button type="button" class="btn-mini" id="gameLeftBtn" aria-label="Move collector left">&lt;- Left</button>
+                    <button type="button" class="btn-mini" id="gameRightBtn" aria-label="Move collector right">Right -&gt;</button>
+                    <button type="button" class="btn-mini" id="autoPatchBtn">Auto-Patch</button>
+                  </div>
+                </div>
+              </section>
+
+            </div>
+
+            <!-- Footer -->
+            <footer class="crt-footer">
+              <span>FILE 04-C // INSERT DISK 404 · HTTP 404 VERIFIED</span>
+              <nav aria-label="Site footer links">
+                <a href="/">Home</a>
+                <a href="/archive">Archive</a>
+                <a href="/manual">Manual</a>
+              </nav>
+            </footer>
+
+          </div>
+        </div>
+        <div class="monitor-foot" aria-hidden="true">
+          <span>MODEL 404-X · AMBER PHOSPHOR</span>
+          <span class="monitor-led-wrap">
+            <span>DRIVE</span>
+            <span class="monitor-led" id="monitorLed"></span>
+          </span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

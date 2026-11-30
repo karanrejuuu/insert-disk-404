@@ -1,0 +1,3 @@
+# Cloudflare Pages & Netlify automatically serve /404.html with HTTP 404
+# when no SPA fallback rewrite (/* /index.html 200) is present.
+# netlify.toml explicitly maps unknown routes to /404.html with status = 404.
